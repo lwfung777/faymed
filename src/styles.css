@@ -1,0 +1,103 @@
+:root {
+  box-sizing: border-box;
+
+  --base-color: hsl(0, 0%, 17%);
+  --text-color: hsl(0, 0%, 93%);
+  --accent-color: hsl(261, 63%, 46%);
+
+  color-scheme: light dark;
+  background-color: var(--base-color);
+  color: var(--text-color);
+
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-size: clamp(16px, 2vw, 20px);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  text-decoration-line: none;
+  color: var(--text-color);
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* 搜索输入框 */
+.search-container {
+  position: relative;
+  margin: 5% auto;
+  width: 90vw;
+}
+.search-input {
+  padding: 10px 15px;
+  padding-right: 40px; /* 为清除按钮留出空间 */
+  width: 100%;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid hsl(from var(--text-color) h s l / 0.3);
+  background-color: hsl(from var(--accent-color) h s l / 0.1);
+  color: hsl(from var(--text-color) h s l / 1);
+  box-shadow: 0 2px 4px hsl(from var(--base-color) h s l / 0.3);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+.search-input:focus {
+  outline: none;
+  border: 1px solid hsl(from var(--accent-color) h s l / 0.5);
+  box-shadow: 0 0 0 3px hsl(from var(--accent-color) h s l / 0.5);
+}
+.clear-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 5px;
+}
+.clear-btn:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+.clear-btn:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+/* 结果列表 */
+.filter-container {
+  margin: 0 auto;
+  width: 90vw;
+  line-height: 1.5lh;
+}
+.filter-container ul {
+  padding: 0 5vw;
+}
+.filter-container .alias {
+  font-weight: 700;
+}
+.filter-container .highlight {
+  background-color: hsl(from var(--accent-color) h s l / 0.5);
+}
+
+/* 条目 */
+.item-detail {
+  display: none;
+  max-height: 0;
+  overflow: hidden;
+  background-color: hsl(from var(--accent-color) h s l / 0.1);
+  transition: max-height 0.5s ease-in-out; 
+}
