@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { readExcelData } from './common/readExcelData'
 import { getDisplayItems } from './common/getDisplayItems'
-import { getMatchIndices } from '../../med-notes/src/app/business'
+import { getMatchedIndices } from './common/getMatchedIndices'
 
 export default function App() {
   const [searchText, setSearchText] = useState('')
@@ -16,7 +16,7 @@ export default function App() {
   const highlightMatches = (text, searchText) => {
     if (!text) return ''
     if (!searchText) return text
-    let matchIndices = getMatchIndices(text, searchText)
+    let matchIndices = getMatchedIndices(text, searchText)
     if (matchIndices.length === 0) return text
     return text.split('').map((char, index) =>
       matchIndices.includes(index) ? (
